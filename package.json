@@ -5,7 +5,9 @@
     "description": "Track Kickstarter pre-launch follower (Notify Me) counts and project details. Schedule daily for growth tracking.",
     "main": "src/main.js",
     "scripts": {
-        "start": "node src/main.js"
+        "start": "node src/main.js",
+        "test": "node --test tests/*.test.js",
+        "test:unit": "node --test tests/unit.test.js"
     },
     "author": "",
     "license": "ISC",
