@@ -7,12 +7,13 @@
     "meta": {
         "templateId": "js-crawlee-playwright-chrome"
     },
-    "defaultMemoryMbytes": 1024,
-    "minMemoryMbytes": 512,
+    "defaultMemoryMbytes": 2048,
+    "minMemoryMbytes": 1024,
     "maxMemoryMbytes": 4096,
     "dockerfile": "../Dockerfile",
     "readme": "../README.md",
     "input": "./input_schema.json",
+    "output": "./output_schema.json",
     "storages": {
         "dataset": "./dataset_schema.json"
     }

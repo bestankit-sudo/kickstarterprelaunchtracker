@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output of the Kickstarter Pre-Launch Follower Tracker",
+    "description": "Each run saves one result for the project URL it was given: the follower and backer counts, plus the project details when the data scope is \"full\".",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "The project's follower and backer counts, with its details when the data scope is \"full\".",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
