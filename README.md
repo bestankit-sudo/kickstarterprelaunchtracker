@@ -115,9 +115,28 @@ Pricing is **Pay Per Event** based on the data scope you choose:
 | Count only | $0.02/request | Follower + backer counts |
 | Full details | $0.05/request | All project details + counts |
 
+### When you are charged
+
+You pay for a result, not for an attempt:
+
+- **Count only** — charged when the run returns a follower or backer count. If the page shows no count, the result is still saved (with empty counts) and is **not** charged.
+- **Full details** — charged when the run returns the project's details.
+- **A run that cannot read the page** (blocked, timed out, or no project at that address) finishes as **failed**, saves no result and charges nothing for a result.
+- **Maximum charge per run** — if the limit you set for a run is lower than the price of one result, the run stops before it loads the page.
+
 ## Technical details
 
 - Built with [Crawlee](https://crawlee.dev) + Playwright (headless Chrome)
-- Multi-strategy extraction: embedded JSON data → DOM scraping → text pattern matching
-- Handles Kickstarter's client-side rendering (React/Next.js)
-- Automatic retries on failure (3 attempts)
+- Reads the counts from the rendered page, and the project details from the page plus the project data Kickstarter embeds in it
+- Waits for Kickstarter's client-side rendering to finish instead of a fixed delay
+- Skips images, fonts, stylesheets, video and marketing trackers to keep each run light
+- One automatic retry on failure (2 attempts in all)
+- A failed run keeps a screenshot and the page HTML in its key-value store (`FAILED-PAGE` / `FAILED-HTML`, or `BLOCKED-PAGE` / `BLOCKED-HTML`)
+
+### Tests
+
+```bash
+npm test
+```
+
+The tests run the Actor against a small fake Kickstarter served on your own machine, so they need no proxy, no Apify account and no network. They need a Chromium that Playwright can start (`npx playwright install chromium`, or set `KS_TEST_CHROMIUM` to a Chromium or Chrome you already have).
